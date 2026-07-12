@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garder l'Amour Sans te Perdre — Ebook par MoFaaD</title>
+  <meta name="description" content="Découvrez le Volume 2 de la Rêvothèque. Le guide complet par MoFaaD pour apprendre à aimer profondément sans s'oublier.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: {
+              light: '#853244',
+              DEFAULT: '#6B2737',
+              dark: '#521c28',
+              deep: '#3d121c',
+            },
+            terracotta: {
+              light: '#d29279',
+              DEFAULT: '#C4785A',
+              dark: '#a85f42',
+            },
+            gold: {
+              light: '#d9c296',
+              DEFAULT: '#C9A96E',
+              dark: '#b39155',
+            },
+            cream: '#F5EDE3',
+            softwhite: '#FEFAF6',
+            softblack: '#1A1A1A',
+          },
+          fontFamily: {
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            lato: ['Lato', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Styles for Premium Aesthetics -->
+  <style type="text/css">
+    ::selection {
+      background-color: #C9A96E;
+      color: #6B2737;
+    }
+
+    /* Global lift effect for interactive elements */
+    a, button, .faq-toggle {
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+    a:hover, button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Antigravity floating animation */
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* High-Fidelity 3D Book Layout */
+    .book-wrapper {
+      perspective: 1500px;
+    }
+    .book-container {
+      width: 260px;
+      height: 390px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(8deg);
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (min-width: 768px) {
+      .book-container {
+        width: 310px;
+        height: 460px;
+      }
+    }
+    .book-container:hover {
+      transform: rotateY(-28deg) rotateX(12deg) scale(1.02);
+    }
+    .book-cover-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #6B2737 0%, #521c28 100%);
+      border-radius: 0 10px 10px 0;
+      box-shadow: 15px 15px 35px rgba(0, 0, 0, 0.45);
+      border-left: 5px solid #C9A96E;
+      z-index: 5;
+      transform: translateZ(8px);
+      transform-style: preserve-3d;
+    }
+    .book-cover-back {
+      position: absolute;
+      inset: 0;
+      background-image: url('cover.jpg');
+      background-size: cover;
+      background-position: 85% center;
+      border-radius: 10px 0 0 10px;
+      z-index: 1;
+      transform: translateZ(-8px) rotateY(180deg);
+      box-shadow: -5px 15px 30px rgba(0,0,0,0.3);
+    }
+    .book-spine {
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 16px;
+      height: 100%;
+      background-image: url('cover.jpg');
+      background-size: cover;
+      background-position: 8% center;
+      transform: rotateY(-90deg) translateZ(0);
+      z-index: 3;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .book-pages {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      right: -6px;
+      background-color: #FEFAF6;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+      border-radius: 0 6px 6px 0;
+      z-index: 2;
+      transform: translateZ(0);
+      background-image: linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 100% 3px;
+    }
+
+    /* Stacking Cards Sticky Mechanism (No transform/opacity transitions to avoid GSAP conflicts) */
+    .stacking-card {
+      position: sticky;
+      top: 120px;
+    }
+
+    /* Pulse effect for operational status */
+    @keyframes pulse-green {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+    .pulse-dot {
+      animation: pulse-green 2s infinite ease-in-out;
+    }
+
+    /* Interactive Widget Animations */
+    /* 1. Diagnostique Mixer stacking classes */
+    .diag-card {
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .diag-card.card-front {
+      transform: translateY(0) scale(1);
+      z-index: 30;
+      opacity: 1;
+    }
+    .diag-card.card-middle {
+      transform: translateY(40px) scale(0.92);
+      z-index: 20;
+      opacity: 0.75;
+    }
+    .diag-card.card-back {
+      transform: translateY(80px) scale(0.85);
+      z-index: 10;
+      opacity: 0.45;
+    }
+
+    /* 2. Cursor Protocol Planner Keyframes */
+    @keyframes virtualCursor {
+      0% { opacity: 0; transform: translate(40px, 120px) scale(1); }
+      8% { opacity: 1; transform: translate(60px, 45px) scale(1); }
+      12% { transform: translate(60px, 45px) scale(0.9); }
+      16% { transform: translate(60px, 45px) scale(1); }
+      28% { transform: translate(110px, 150px) scale(1); }
+      33% { transform: translate(110px, 150px) scale(0.9); }
+      38% { transform: translate(110px, 150px) scale(1); }
+      48% { opacity: 0; transform: translate(120px, 160px) scale(1); }
+      100% { opacity: 0; }
+    }
+    .virtual-cursor {
+      animation: virtualCursor 7s infinite ease-in-out;
+    }
+
+    @keyframes dayHighlight {
+      0%, 12% { background-color: transparent; color: #1A1A1A; border-color: rgba(196,120,90,0.2); }
+      13%, 100% { background-color: #C4785A; color: #FEFAF6; border-color: #C4785A; }
+    }
+    .day-jeudi {
+      animation: dayHighlight 7s infinite ease-in-out;
+    }
+
+    @keyframes saveButtonHighlight {
+      0%, 33% { background-color: #6B2737; color: #FEFAF6; box-shadow: none; }
+      34%, 90% { background-color: #C9A96E; color: #6B2737; box-shadow: 0 4px 12px rgba(201,169,110,0.4); }
+      91%, 100% { background-color: #6B2737; color: #FEFAF6; box-shadow: none; }
+    }
+    .btn-save-planner {
+      animation: saveButtonHighlight 7s infinite ease-in-out;
+    }
+
+    /* Wave Path ECG Animation */
+    .wave-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawWave 4s linear infinite;
+    }
+    @keyframes drawWave {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-softwhite text-softblack font-lato antialiased relative overflow-x-hidden">
+
+  <!-- Grain de fond SVG global -->
+  <div class="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.035] mix-blend-overlay">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="h-full w-full">
+      <filter id="noiseFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+    </svg>
+  </div>
+
+  <!-- NAVBAR — "L'Île Flottante" -->
+  <header id="floating-navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-4xl rounded-full border border-white/10 bg-black/20 py-3 px-6 transition-all duration-500 backdrop-blur-md flex items-center justify-between">
+    <a href="#" class="font-cormorant italic font-bold text-xl text-white transition-colors duration-500" id="nav-logo">MoFaaD</a>
+    <nav class="hidden md:flex items-center gap-6 text-[11px] tracking-[0.2em] uppercase font-montserrat text-white/80" id="nav-links">
+      <a href="#miroir" class="hover:text-gold transition-colors duration-300">Introspection</a>
+      <a href="#decouvrir" class="hover:text-gold transition-colors duration-300">Ce que tu découvres</a>
+      <a href="#plans" class="hover:text-gold transition-colors duration-300">Tarification</a>
+      <a href="#faq" class="hover:text-gold transition-colors duration-300">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <!-- Standard CTA -->
+      <a href="#plans" id="nav-btn-standard" class="hidden sm:inline-block font-montserrat text-[10px] tracking-wider uppercase border border-white/30 text-white hover:bg-white hover:text-bordeaux px-4 py-2 rounded-full transition-all duration-300">Standard</a>
+      <!-- Premium CTA -->
+      <!-- REMPLACER PAR LIEN PAIEMENT PREMIUM -->
+      <a href="#plans" id="nav-btn-premium" class="font-montserrat text-[10px] tracking-wider uppercase bg-gold hover:bg-gold-light text-bordeaux font-bold px-4 py-2 rounded-full transition-all duration-300 shadow-md">Premium</a>
+    </div>
+  </header>
+
+  <!-- SECTION HERO — "Le Plan d'Ouverture" -->
+  <section class="relative min-h-screen bg-bordeaux flex flex-col justify-between pt-28 pb-16 px-6 md:px-12 lg:px-24 overflow-hidden">
+    <!-- Image de fond avec overlay progressif -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1920&q=80" alt="Ambiance relationnelle et sensible" class="w-full h-full object-cover opacity-20 filter grayscale contrast-125">
+      <div class="absolute inset-0 bg-gradient-to-t from-bordeaux-deep via-bordeaux to-transparent"></div>
+    </div>
+
+    <!-- Contenu Principal -->
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto w-full max-w-7xl mx-auto">
+      
+      <!-- Gauche : Image de couverture 3D avec lévitation -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-start order-2 lg:order-1 pt-6 lg:pt-0">
+        <div class="book-wrapper float-animation">
+          <div class="book-container">
+            <!-- Back Cover -->
+            <div class="book-cover-back"></div>
+            <!-- Spine -->
+            <div class="book-spine"></div>
+            <!-- Pages Sandwich -->
+            <div class="book-pages"></div>
+            <!-- Front Cover -->
+            <div class="book-cover-front flex flex-col justify-between p-6 md:p-8">
+              <div class="border border-gold/30 h-full w-full p-4 md:p-6 flex flex-col justify-between items-center text-center rounded-lg">
+                <div class="text-gold font-montserrat text-[10px] tracking-[0.25em] font-light">MOFAAD</div>
+                
+                <div class="flex flex-col gap-3">
+                  <span class="text-softwhite font-cormorant text-2xl md:text-3xl italic font-bold leading-tight">Garder l'Amour</span>
+                  <span class="text-gold font-cormorant text-lg md:text-xl italic font-light">sans te perdre</span>
+                </div>
+                
+                <div class="w-10 h-[1px] bg-gold/40"></div>
+                <div class="text-softwhite/70 font-lato text-[10px] tracking-[0.15em] font-light uppercase">Volume 2 — Guide Pratique</div>
+              </div>
+              <!-- Image de couverture réelle chargée -->
+              <img src="cover.jpg" alt="Couverture Garder l'Amour Sans te Perdre" class="absolute inset-0 w-full h-full object-cover rounded-r-lg" style="object-position: 60% center; transform: scale(1.18);" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite : Accroche textuelle -->
+      <div class="lg:col-span-7 flex flex-col gap-6 text-left order-1 lg:order-2">
+        <div class="inline-flex items-center">
+          <span class="text-gold font-montserrat text-xs tracking-[0.3em] uppercase bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">
+            ✦ VOLUME 2 — RÊVOTHÈQUE
+          </span>
+        </div>
+        
+        <h1 class="font-cormorant text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight">
+          Tu l'aimes. <br class="hidden md:inline">
+          <span class="text-gold italic font-light">Mais t'aimes-tu encore autant qu'avant ?</span>
+        </h1>
+        
+        <p class="font-lato text-lg md:text-xl text-cream/90 font-light max-w-xl leading-relaxed">
+          Le guide complet pour poser des limites claires, exprimer tes besoins sans culpabilité et aimer profondément sans jamais t'effacer.
+        </p>
+
+        <!-- CTA Hero (Premium Magnetic Button with sliding bg) -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-4">
+          <!-- REMPLACER PAR LIEN PAIEMENT PREMIUM -->
+          <a href="#plans" class="group relative overflow-hidden flex items-center justify-center gap-2 font-montserrat text-xs tracking-wider uppercase bg-gold text-bordeaux font-bold px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5">
+            <span class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+            <span class="relative z-10 flex items-center gap-2">✦ Plan Premium — 6 999 FCFA</span>
+          </a>
+          <!-- REMPLACER PAR LIEN PAIEMENT STANDARD -->
+          <a href="#plans" class="group relative overflow-hidden flex items-center justify-center font-montserrat text-xs tracking-wider uppercase border border-white/40 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5">
+            <span class="absolute inset-0 w-full h-full bg-white/10 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+            <span class="relative z-10">Plan Standard — 4 900 FCFA</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 text-gold/80 text-xs font-light tracking-wide mt-2">
+          <span>🎁</span>
+          <span>Bonus offerts uniquement pendant la période de lancement</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Indicateur de Scroll -->
+    <div class="relative z-10 flex justify-center mt-12 animate-bounce">
+      <a href="#reassurance" aria-label="Défiler vers le bas" class="text-cream/40 hover:text-gold transition-colors duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- BANDE DE RÉASSURANCE -->
+  <section id="reassurance" class="bg-cream border-y border-terracotta/20 py-8 px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      
+      <div class="flex flex-col items-center text-center">
+        <span class="text-gold text-2xl mb-1">✦</span>
+        <div class="font-montserrat text-2xl md:text-3xl font-semibold text-bordeaux" data-target="90" id="counter-pages">0</div>
+        <div class="font-lato text-[11px] uppercase tracking-wider text-softblack/80 mt-1">Pages de contenu</div>
+      </div>
+
+      <div class="flex flex-col items-center text-center">
+        <span class="text-gold text-2xl mb-1">✦</span>
+        <div class="font-montserrat text-2xl md:text-3xl font-semibold text-bordeaux" data-target="11" id="counter-chapitres">0</div>
+        <div class="font-lato text-[11px] uppercase tracking-wider text-softblack/80 mt-1">Chapitres pratiques</div>
+      </div>
+
+      <div class="flex flex-col items-center text-center">
+        <span class="text-gold text-2xl mb-1">✦</span>
+        <div class="font-montserrat text-2xl md:text-3xl font-semibold text-bordeaux" data-target="13" id="counter-exercices">0</div>
+        <div class="font-lato text-[11px] uppercase tracking-wider text-softblack/80 mt-1">Exercices concrets</div>
+      </div>
+
+      <div class="flex flex-col items-center text-center">
+        <span class="text-gold text-2xl mb-1">✦</span>
+        <div class="font-montserrat text-2xl md:text-3xl font-semibold text-bordeaux">100%</div>
+        <div class="font-lato text-[11px] uppercase tracking-wider text-softblack/80 mt-1">Livraison instantanée</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION MIROIR — "Est-ce que tu te reconnais ?" -->
+  <section id="miroir" class="bg-softwhite py-24 px-6 md:px-12 lg:px-24">
+    <div class="max-w-4xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">LE CONTEXTE</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Est-ce que tu te reconnais ?
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Liste de phrases en 2 colonnes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-left">
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu hésites avant de dire ce que tu ressens vraiment.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu t'excuses continuellement d'avoir des besoins.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu repousses tes propres projets à plus tard.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu souris alors que ton cœur est secrètement fatigué.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu poses une limite... puis tu l'effaces dès qu'il réagit mal.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
+          <p class="font-lato text-base text-softblack/95 leading-relaxed font-semibold">Tu l'aimes. Mais au fond, tu t'oublies.</p>
+        </div>
+      </div>
+
+      <!-- Phrase Pivot -->
+      <div class="border-t border-b border-terracotta/25 py-8 mt-4 text-center">
+        <p class="font-cormorant text-xl md:text-2xl lg:text-3xl text-bordeaux italic leading-relaxed max-w-3xl mx-auto">
+          "Ce n'est pas parce que tu aimes trop. <br>
+          C'est parce que personne ne t'a appris qu'il était possible d'aimer profondément — <span class="text-terracotta font-semibold">sans s'abandonner soi-même.</span>"
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION "CE QUE TU VAS DÉCOUVRIR" -->
+  <section id="decouvrir" class="bg-cream py-24 px-6 md:px-12 lg:px-24">
+    <div class="max-w-6xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">AU PROGRAMME</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Ce que tu vas découvrir dans ce guide
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Grille 5 Cartes (2+3) -->
+      <div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
+        
+        <!-- Carte 1 -->
+        <div class="lg:col-span-3 bg-softwhite p-8 rounded-[2rem] border-l-4 border-terracotta shadow-md hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+          <div class="text-gold font-montserrat text-xs tracking-widest font-semibold uppercase">CHAPITRE I</div>
+          <h3 class="font-cormorant text-xl md:text-2xl text-bordeaux font-semibold leading-tight">La réparation relationnelle</h3>
+          <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed">
+            Pourquoi les couples qui durent ne sont pas ceux qui se disputent le moins — mais ceux qui savent réparer après un conflit.
+          </p>
+        </div>
+
+        <!-- Carte 2 -->
+        <div class="lg:col-span-3 bg-softwhite p-8 rounded-[2rem] border-l-4 border-terracotta shadow-md hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+          <div class="text-gold font-montserrat text-xs tracking-widest font-semibold uppercase">CHAPITRE II</div>
+          <h3 class="font-cormorant text-xl md:text-2xl text-bordeaux font-semibold leading-tight">Le paradoxe du "Oui"</h3>
+          <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed">
+            Pourquoi dire "oui" trop souvent fragilise ton couple bien plus qu'un vrai désaccord franc et constructif.
+          </p>
+        </div>
+
+        <!-- Carte 3 -->
+        <div class="lg:col-span-2 bg-softwhite p-8 rounded-[2rem] border-l-4 border-terracotta shadow-md hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+          <div class="text-gold font-montserrat text-xs tracking-widest font-semibold uppercase">CHAPITRE III</div>
+          <h3 class="font-cormorant text-xl md:text-2xl text-bordeaux font-semibold leading-tight">Le réveil du désir</h3>
+          <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed">
+            Pourquoi le désir ne meurt pas — il s'endort. Et comment créer les conditions émotionnelles pour le réveiller.
+          </p>
+        </div>
+
+        <!-- Carte 4 -->
+        <div class="lg:col-span-2 bg-softwhite p-8 rounded-[2rem] border-l-4 border-terracotta shadow-md hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+          <div class="text-gold font-montserrat text-xs tracking-widest font-semibold uppercase">CHAPITRE IV</div>
+          <h3 class="font-cormorant text-xl md:text-2xl text-bordeaux font-semibold leading-tight">Tenir ses frontières</h3>
+          <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed">
+            Comment poser une limite avec douceur et la tenir fermement, même quand il réagit mal ou montre de la résistance.
+          </p>
+        </div>
+
+        <!-- Carte 5 -->
+        <div class="lg:col-span-2 bg-softwhite p-8 rounded-[2rem] border-l-4 border-terracotta shadow-md hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+          <div class="text-gold font-montserrat text-xs tracking-widest font-semibold uppercase">CHAPITRE V</div>
+          <h3 class="font-cormorant text-xl md:text-2xl text-bordeaux font-semibold leading-tight">La place de tes rêves</h3>
+          <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed">
+            Pourquoi tes projets et tes rêves ont toute leur place dans ta relation — et comment les défendre sans déclarer de guerre.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SECTION — "Les Outils du Changement" (Features) -->
+  <section class="bg-softwhite py-24 px-6 md:px-12 lg:px-24 border-t border-b border-cream">
+    <div class="max-w-6xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">DÉMONSTRATION</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Les Outils de Rééquilibrage
+        </h2>
+        <p class="font-lato text-sm text-softblack/60 font-light max-w-lg mx-auto">
+          Ce guide n'est pas théorique. C'est un instrument digital de transformation personnelle conçu pour vous accompagner pas à pas.
+        </p>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Grille des Widgets Interactifs -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mt-6">
+        
+        <!-- Carte 1 : Mélangeur Diagnostique (Diagnostic Mixer) -->
+        <div class="bg-cream/40 border border-terracotta/20 rounded-[2.5rem] p-8 flex flex-col justify-between shadow-sm min-h-[460px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-montserrat text-[10px] tracking-wider text-terracotta font-semibold uppercase">WIDGET 01</span>
+              <span class="bg-[#C9A96E]/20 text-[#6B2737] font-montserrat text-[9px] font-bold px-2 py-0.5 rounded-full">STABLE</span>
+            </div>
+            <h3 class="font-cormorant text-2xl text-bordeaux mb-1">Mélangeur Diagnostique</h3>
+            <p class="font-lato text-xs text-softblack/60 font-light leading-relaxed mb-8">
+              Visualisation des 3 axes indispensables pour préserver l'équilibre de sa vie amoureuse.
+            </p>
+            
+            <!-- Stack cyclique interactive -->
+            <div class="relative h-[200px] w-full flex flex-col items-center">
+              <div id="diag-card-1" class="diag-card card-front absolute w-full bg-softwhite border border-terracotta/15 rounded-2xl p-4 shadow-md flex items-center gap-3">
+                <div class="bg-bordeaux text-white text-xs w-8 h-8 rounded-full flex items-center justify-center font-bold">01</div>
+                <div>
+                  <div class="font-montserrat text-[11px] font-semibold text-bordeaux">POSER DES LIMITES</div>
+                  <div class="font-lato text-[10px] text-softblack/60 font-light">Dire non sans éprouver de culpabilité.</div>
+                </div>
+              </div>
+              <div id="diag-card-2" class="diag-card card-middle absolute w-full bg-softwhite border border-terracotta/15 rounded-2xl p-4 shadow-md flex items-center gap-3">
+                <div class="bg-bordeaux text-white text-xs w-8 h-8 rounded-full flex items-center justify-center font-bold">02</div>
+                <div>
+                  <div class="font-montserrat text-[11px] font-semibold text-bordeaux">EXPRIMER SES BESOINS</div>
+                  <div class="font-lato text-[10px] text-softblack/60 font-light">Verbaliser ses manques avec douceur.</div>
+                </div>
+              </div>
+              <div id="diag-card-3" class="diag-card card-back absolute w-full bg-softwhite border border-terracotta/15 rounded-2xl p-4 shadow-md flex items-center gap-3">
+                <div class="bg-bordeaux text-white text-xs w-8 h-8 rounded-full flex items-center justify-center font-bold">03</div>
+                <div>
+                  <div class="font-montserrat text-[11px] font-semibold text-bordeaux">CONSERVER SES RÊVES</div>
+                  <div class="font-lato text-[10px] text-softblack/60 font-light">Garder un espace exclusif pour ses ambitions.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-[10px] text-softblack/40 text-center font-mono">Permutation automatique : 3s</div>
+        </div>
+
+        <!-- Carte 2 : Machine à Écrire Télémétrie -->
+        <div class="bg-cream/40 border border-terracotta/20 rounded-[2.5rem] p-8 flex flex-col justify-between shadow-sm min-h-[460px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-montserrat text-[10px] tracking-wider text-terracotta font-semibold uppercase">WIDGET 02</span>
+              <span class="flex items-center gap-1.5 font-montserrat text-[9px] font-bold text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 bg-red-600 rounded-full pulse-dot"></span> DIRECT
+              </span>
+            </div>
+            <h3 class="font-cormorant text-2xl text-bordeaux mb-1">Journal de Bord Émotionnel</h3>
+            <p class="font-lato text-xs text-softblack/60 font-light leading-relaxed mb-6">
+              Flux d'auto-diagnostic et d'écoute de soi. Révélation et libération de la charge mentale.
+            </p>
+            
+            <!-- Terminal de Télémétrie -->
+            <div class="bg-softblack text-green-400 font-mono text-[11px] p-4 rounded-xl shadow-inner h-[210px] overflow-hidden flex flex-col gap-2 border border-white/5">
+              <div id="terminal-content" class="flex flex-col gap-1.5 leading-normal"></div>
+              <div class="flex items-center mt-auto text-green-400/50 text-[9px]">
+                <span>Flux actif...</span>
+                <span class="ml-auto">Ctrl + C pour stopper</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-softblack/40 text-center font-mono">Télémétrie introspective</div>
+        </div>
+
+        <!-- Carte 3 : Planificateur Protocole Curseur -->
+        <div class="bg-cream/40 border border-terracotta/20 rounded-[2.5rem] p-8 flex flex-col justify-between shadow-sm min-h-[460px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-montserrat text-[10px] tracking-wider text-terracotta font-semibold uppercase">WIDGET 03</span>
+              <span class="bg-[#C9A96E]/20 text-[#6B2737] font-montserrat text-[9px] font-bold px-2 py-0.5 rounded-full">SIMULATION</span>
+            </div>
+            <h3 class="font-cormorant text-2xl text-bordeaux mb-1">Planificateur d'Action</h3>
+            <p class="font-lato text-xs text-softblack/60 font-light leading-relaxed mb-6">
+              Méthodologie hebdomadaire pas à pas. Planification de moments de recentrage.
+            </p>
+            
+            <!-- Grille Hebdomadaire Interactive Animée par CSS -->
+            <div class="relative bg-softwhite border border-terracotta/10 rounded-2xl p-4 shadow-sm h-[200px] flex flex-col justify-between overflow-hidden">
+              <div class="font-montserrat text-[10px] font-semibold text-softblack/60">PROTOCOLE HEBDOMADAIRE</div>
+              
+              <!-- Grille des Jours -->
+              <div class="grid grid-cols-7 gap-1">
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">L</div>
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
+                <div id="day-j" class="day-jeudi border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold">J</div>
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">V</div>
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">S</div>
+                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">D</div>
+              </div>
+              
+              <div class="flex items-center justify-between text-[10px] border-t border-terracotta/10 pt-3">
+                <span class="text-softblack/50">Statut :</span>
+                <span class="font-semibold text-terracotta">Rituel Intime de soi</span>
+              </div>
+              
+              <!-- Bouton Sauvegarder simulé -->
+              <div class="w-full flex justify-end">
+                <div class="btn-save-planner text-white text-[9px] font-mono py-1.5 px-4 rounded-md transition-all duration-300">
+                  Sauvegarder
+                </div>
+              </div>
+
+              <!-- Curseur SVG virtuel -->
+              <svg class="virtual-cursor absolute top-0 left-0 w-5 h-5 pointer-events-none z-40 drop-shadow-md" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.5 3.5V20.5L10.5 15.5H18.5L5.5 3.5Z" fill="#1A1A1A" stroke="#FEFAF6" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="text-[10px] text-softblack/40 text-center font-mono">Simulation interactive continue</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION PHILOSOPHIE — "Le Manifeste" -->
+  <section id="philosophie" class="relative bg-bordeaux-deep py-32 px-6 md:px-12 lg:px-24 overflow-hidden text-center">
+    <!-- Image de fond artistique à faible opacité (Parallax-ready) -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1920&q=80" alt="Texture fluide bordeaux et or" class="parallax-bg-img w-full h-[130%] object-cover opacity-10 filter brightness-50 contrast-125 absolute top-0 left-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-bordeaux-deep via-transparent to-bordeaux-deep"></div>
+    </div>
+
+    <!-- Contenu du manifeste -->
+    <div class="relative z-10 max-w-4xl mx-auto flex flex-col gap-10">
+      
+      <div class="flex items-center justify-center gap-3">
+        <span class="h-[1px] w-8 bg-gold/50"></span>
+        <span class="font-montserrat text-xs tracking-[0.3em] text-gold uppercase">LE MANIFESTE</span>
+        <span class="h-[1px] w-8 bg-gold/50"></span>
+      </div>
+
+      <!-- Phrase Pivot Comparaison -->
+      <div class="flex flex-col gap-4 max-w-3xl mx-auto">
+        <p class="font-lato text-sm md:text-base text-cream/70 tracking-wide font-light">
+          La plupart des conseils de couple se concentrent uniquement sur la concession ou le sacrifice.
+        </p>
+        <p class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-white font-light leading-tight">
+          Nous nous concentrons sur : <span class="text-gold italic font-semibold">l'art d'aimer profondément sans s'effacer.</span>
+        </p>
+      </div>
+
+      <!-- Lignes de texte révélées au scroll -->
+      <div id="manifesto-scroll-text" class="flex flex-col gap-4 text-cream/90 font-lato text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto border-t border-white/10 pt-8 mt-4">
+        <div class="manifesto-line opacity-30 transform translate-y-3">Si tu ne changes rien aujourd'hui...</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3 text-gold">Dans un an, tu aimeras peut-être encore la même personne.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3">Mais tu risques aussi d'avoir encore mis tes rêves de côté.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3">Tu continueras à dire « ce n'est pas grave » alors que ça te fait souffrir.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3 text-gold">À ravaler ce que tu ressens pour éviter un conflit.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3">À culpabiliser dès que tu voudras poser une limite.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3 font-medium text-white">Et, sans même t'en rendre compte, tu t'éloigneras de la femme que tu étais.</div>
+        <div class="manifesto-line opacity-30 transform translate-y-3 text-gold italic font-cormorant text-xl md:text-2xl mt-4">"Ce guide est là pour éviter que l'amour te coûte toi-même."</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION PROTOCOLE — "Archive Empilée Sticky" -->
+  <section id="protocole" class="relative bg-softwhite py-24 px-6 md:px-12 lg:px-24">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Titre d'introduction de la section -->
+      <div class="text-center flex flex-col gap-3 mb-16">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">LE PROCESSUS</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Le Protocole de Transformation
+        </h2>
+        <p class="font-lato text-sm text-softblack/60 font-light max-w-md mx-auto">
+          Trois étapes d'évolution, intégrées et décrites précisément pour guider votre reconstruction.
+        </p>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Container des cartes empilées -->
+      <div class="stacking-cards-container flex flex-col gap-12 relative pb-16">
+        
+        <!-- Étape 1 -->
+        <div class="stacking-card bg-cream border border-terracotta/20 rounded-[2.5rem] p-8 md:p-12 shadow-xl min-h-[380px] flex flex-col md:flex-row justify-between items-center gap-8">
+          <div class="flex-1 flex flex-col gap-4 text-left">
+            <span class="font-mono text-xs tracking-widest text-terracotta font-semibold">ÉTAPE 01</span>
+            <h3 class="font-cormorant text-3xl text-bordeaux font-bold">Le Diagnostic & Prise de Conscience</h3>
+            <p class="font-lato text-base text-softblack/80 font-light leading-relaxed">
+              Identifier les concessions silently accumulées, les limites inconsciemment repoussées, et évaluer le niveau d'effacement de ton identité au quotidien.
+            </p>
+          </div>
+          <div class="flex-1 flex justify-center items-center w-full max-w-[200px] h-[200px]">
+            <!-- Motif géométrique en rotation lente -->
+            <svg class="w-full h-full text-bordeaux/20 animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" />
+              <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="1" />
+              <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5" />
+              <line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-width="0.75" />
+              <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="0.75" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="stacking-card bg-softwhite border border-terracotta/20 rounded-[2.5rem] p-8 md:p-12 shadow-xl min-h-[380px] flex flex-col md:flex-row justify-between items-center gap-8">
+          <div class="flex-1 flex flex-col gap-4 text-left">
+            <span class="font-mono text-xs tracking-widest text-terracotta font-semibold">ÉTAPE 02</span>
+            <h3 class="font-cormorant text-3xl text-bordeaux font-bold">La Reconnexion & Levée de Culpabilité</h3>
+            <p class="font-lato text-base text-softblack/80 font-light leading-relaxed">
+              Réapprendre à écouter sa voix intérieure, nommer ses réels besoins, et accepter de poser un "non" ferme sans craindre de briser la relation.
+            </p>
+          </div>
+          <div class="flex-1 flex justify-center items-center w-full max-w-[240px] h-[150px]">
+            <!-- Forme d'onde pulsante ECG -->
+            <svg class="w-full h-full text-terracotta" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="wave-path" d="M 0 50 L 50 50 L 60 20 L 70 80 L 80 50 L 120 50 L 130 10 L 140 90 L 150 50 L 200 50" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="stacking-card bg-[#6B2737] border border-gold/20 text-white rounded-[2.5rem] p-8 md:p-12 shadow-xl min-h-[380px] flex flex-col md:flex-row justify-between items-center gap-8">
+          <div class="flex-1 flex flex-col gap-4 text-left">
+            <span class="font-mono text-xs tracking-widest text-gold font-semibold">ÉTAPE 03</span>
+            <h3 class="font-cormorant text-3xl text-gold font-bold">L'Équilibre & Affirmation Durable</h3>
+            <p class="font-lato text-base text-cream/90 font-light leading-relaxed">
+              Mettre en place le Plan d'Action 30 jours, implémenter les exercices pratiques et ancrer une posture solide de partenaire entière et épanouie.
+            </p>
+          </div>
+          <div class="flex-1 flex justify-center items-center w-full max-w-[200px] h-[200px] relative overflow-hidden">
+            <!-- Grille de points avec laser de scan horizontal -->
+            <div class="absolute inset-0 grid grid-cols-5 grid-rows-5 gap-2 opacity-35">
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+              <div class="w-2 h-2 bg-gold/80 rounded-full mx-auto my-auto"></div>
+            </div>
+            <!-- Ligne de balayage laser CSS -->
+            <div class="absolute left-0 w-full h-[2px] bg-gold shadow-[0_0_8px_#C9A96E] animate-[scan_3s_ease-in-out_infinite]" style="top: 0%;"></div>
+            <style>
+              @keyframes scan {
+                0%, 100% { top: 0%; opacity: 0.8; }
+                50% { top: 100%; opacity: 0.8; }
+              }
+            </style>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION AVANT / APRÈS -->
+  <section class="bg-softwhite py-24 px-6 md:px-12 lg:px-24 border-t border-cream">
+    <div class="max-w-5xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">LA TRANSFORMATION</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Avant ce guide. Après ce guide.
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Deux colonnes de comparaison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mt-4">
+        
+        <!-- Bloc AVANT -->
+        <div class="bg-[#FFF8F8] border border-red-200/50 rounded-[2.5rem] p-8 md:p-10 shadow-sm flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-red-200/30 pb-4">
+            <span class="font-cormorant text-2xl text-[#6B2737] font-semibold italic">Avant d'agir</span>
+            <span class="text-red-700 bg-red-100/60 rounded-full p-2 w-8 h-8 flex items-center justify-center font-bold text-xs">✗</span>
+          </div>
+          <ul class="flex flex-col gap-4 text-left">
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-[#6B2737] font-bold">·</span>
+              <span>Tu ravales systématiquement ce que tu ressens par peur du conflit ou de la rupture.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-[#6B2737] font-bold">·</span>
+              <span>Tu effaces tes limites sous la moindre pression de ton partenaire.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-[#6B2737] font-bold">·</span>
+              <span>Tu attends patiemment qu'il devine tes besoins... mais il ne devine jamais.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-[#6B2737] leading-relaxed font-medium">
+              <span class="font-bold">·</span>
+              <span>Tu aimes intensément. Mais tu finis par t'oublier complètement.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloc APRÈS -->
+        <div class="bg-[#F6FAF6] border border-green-200/50 rounded-[2.5rem] p-8 md:p-10 shadow-sm flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-green-200/30 pb-4">
+            <span class="font-cormorant text-2xl text-green-800 font-semibold italic">Après le guide</span>
+            <span class="text-green-800 bg-green-100/60 rounded-full p-2 w-8 h-8 flex items-center justify-center font-bold text-xs">✓</span>
+          </div>
+          <ul class="flex flex-col gap-4 text-left">
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-green-800 font-bold">·</span>
+              <span>Tu t'exprimes avec calme, clarté et assurance, en choisissant les mots justes.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-green-800 font-bold">·</span>
+              <span>Tu tiens fermement tes limites parce que tu as compris pourquoi elles sont vitales.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-softblack/80 leading-relaxed font-light">
+              <span class="text-green-800 font-bold">·</span>
+              <span>Tu formule explicitement tes besoins, sans ressentiment ni culpabilité.</span>
+            </li>
+            <li class="flex gap-3 text-sm text-green-800 leading-relaxed font-bold">
+              <span class="font-bold">·</span>
+              <span>Tu aimes pleinement — tout en restant souveraine et entière.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION TÉMOIGNAGES -->
+  <section class="bg-bordeaux py-24 px-6 md:px-12 lg:px-24 relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-bordeaux-dark/30"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-6xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-gold uppercase">RETOURS D'EXPÉRIENCE</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-white font-bold">
+          Ce qu'elles en disent
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Grille des 3 témoignages -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Témoignage 1 -->
+        <div class="bg-cream border border-gold/10 rounded-[2rem] p-8 flex flex-col justify-between shadow-lg relative min-h-[260px]">
+          <div class="absolute top-4 right-6 text-gold/20 font-cormorant text-7xl select-none">“</div>
+          
+          <div class="flex flex-col gap-4">
+            <div class="text-gold text-sm tracking-widest">⭐⭐⭐⭐⭐</div>
+            <p class="font-lato text-sm text-softblack/90 font-light italic leading-relaxed relative z-10">
+              "Après deux ans de relation, je pensais que j'étais simplement trop sensible. Ce guide m'a montré que j'avais juste besoin d'apprendre à dire ce que je ressentais. La première conversation que j'ai osée avoir a tout changé."
+            </p>
+          </div>
+          
+          <div class="border-t border-terracotta/20 pt-4 mt-6 flex items-center justify-between">
+            <span class="font-cormorant text-base text-bordeaux font-bold">— Rokia, 27 ans</span>
+            <span class="font-mono text-[9px] uppercase tracking-wider text-softblack/40">Lectrice vérifiée</span>
+          </div>
+        </div>
+
+        <!-- Témoignage 2 -->
+        <div class="bg-cream border border-gold/10 rounded-[2rem] p-8 flex flex-col justify-between shadow-lg relative min-h-[260px]">
+          <div class="absolute top-4 right-6 text-gold/20 font-cormorant text-7xl select-none">“</div>
+          
+          <div class="flex flex-col gap-4">
+            <div class="text-gold text-sm tracking-widest">⭐⭐⭐⭐⭐</div>
+            <p class="font-lato text-sm text-softblack/90 font-light italic leading-relaxed relative z-10">
+              "Je lisais et je me disais : mais c'est exactement ma vie. Pour la première fois, j'ai osé dire ouvertement ce que je ressentais, sans que ça ne finisse immédiatement en dispute interminable."
+            </p>
+          </div>
+          
+          <div class="border-t border-terracotta/20 pt-4 mt-6 flex items-center justify-between">
+            <span class="font-cormorant text-base text-bordeaux font-bold">— Awa, 34 ans</span>
+            <span class="font-mono text-[9px] uppercase tracking-wider text-softblack/40">Lectrice vérifiée</span>
+          </div>
+        </div>
+
+        <!-- Témoignage 3 -->
+        <div class="bg-cream border border-gold/10 rounded-[2rem] p-8 flex flex-col justify-between shadow-lg relative min-h-[260px]">
+          <div class="absolute top-4 right-6 text-gold/20 font-cormorant text-7xl select-none">“</div>
+          
+          <div class="flex flex-col gap-4">
+            <div class="text-gold text-sm tracking-widest">⭐⭐⭐⭐⭐</div>
+            <p class="font-lato text-sm text-softblack/90 font-light italic leading-relaxed relative z-10">
+              "On est ensemble depuis 4 ans. La question de la semaine 8 a ouvert une conversation d'une authenticité qu'on n'avait jamais eue. On a parlé intensément jusqu'à 2 heures du matin."
+            </p>
+          </div>
+          
+          <div class="border-t border-terracotta/20 pt-4 mt-6 flex items-center justify-between">
+            <span class="font-cormorant text-base text-bordeaux font-bold">— Binta, 34 ans</span>
+            <span class="font-mono text-[9px] uppercase tracking-wider text-softblack/40">Lectrice vérifiée</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION DEUX PLANS — PRICING -->
+  <section id="plans" class="bg-cream py-24 px-6 md:px-12 lg:px-24">
+    <div class="max-w-5xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">TARIFS</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Choisis ton plan de départ
+        </h2>
+        <p class="font-lato text-sm text-softblack/60 font-light max-w-sm mx-auto mt-1">
+          Deux façons de commencer. Une seule décision.
+        </p>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- Cartes Pricing -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto w-full mt-4">
+        
+        <!-- PLAN STANDARD -->
+        <div class="bg-softwhite border border-terracotta/30 rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between shadow-sm relative hover:shadow-md transition-shadow duration-300">
+          <div>
+            <div class="mb-4">
+              <span class="font-montserrat text-[10px] tracking-widest text-terracotta font-semibold uppercase bg-cream px-3 py-1 rounded-full border border-terracotta/25">
+                ESSENTIEL
+              </span>
+            </div>
+            
+            <h3 class="font-cormorant text-3xl text-bordeaux font-bold mb-4">Plan Standard</h3>
+            
+            <div class="flex items-baseline gap-2 mb-6">
+              <span class="font-montserrat text-2xl text-softblack/50 line-through">7 500 FCFA</span>
+              <span class="font-montserrat text-4xl font-bold text-bordeaux">4 900 FCFA</span>
+            </div>
+            
+            <div class="w-full h-[1px] bg-terracotta/15 mb-6"></div>
+            
+            <ul class="flex flex-col gap-4 text-left">
+              <li class="flex items-center gap-3 text-sm text-softblack/80 font-light">
+                <span class="text-terracotta font-bold">✦</span>
+                <span>L'ebook complet — 90 pages de contenu</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-softblack/80 font-light">
+                <span class="text-terracotta font-bold">✦</span>
+                <span>11 chapitres pragmatiques</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-softblack/80 font-light">
+                <span class="text-terracotta font-bold">✦</span>
+                <span>13 exercices concrets</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-softblack/80 font-light">
+                <span class="text-terracotta font-bold">✦</span>
+                <span>Le Plan d'Action 30 Jours inclus</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="mt-8">
+            <a href="https://wbamapto.mychariow.online/prd_dhrlx9ff" class="group relative overflow-hidden flex items-center justify-center font-montserrat text-xs tracking-wider uppercase border border-bordeaux text-bordeaux font-bold py-4 rounded-full transition-all duration-300 w-full hover:scale-[1.03]">
+              <span class="absolute inset-0 w-full h-full bg-bordeaux/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+              <span class="relative z-10 flex items-center gap-1">Obtenir le guide <span class="group-hover:translate-x-1 transition-transform duration-300">→</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- PLAN PREMIUM -->
+        <div class="bg-bordeaux border border-gold text-white rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between shadow-2xl relative scale-100 lg:scale-[1.03] hover:shadow-black/40 transition-shadow duration-300">
+          <!-- Badge Recommandé Doré -->
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-bordeaux font-montserrat text-[10px] tracking-widest font-bold px-6 py-1.5 rounded-full shadow-md whitespace-nowrap">
+            ✦ RECOMMANDÉ — OFFRE DE LANCEMENT
+          </div>
+
+          <div class="mt-2">
+            <div class="mb-4">
+              <span class="font-montserrat text-[10px] tracking-widest text-gold font-semibold uppercase bg-white/5 px-3 py-1 rounded-full border border-gold/20">
+                TRANSFORMATION COMPLÈTE
+              </span>
+            </div>
+            
+            <h3 class="font-cormorant text-3xl text-gold font-bold mb-4">Plan Premium</h3>
+            
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="font-montserrat text-2xl text-white/50 line-through">10 900 FCFA</span>
+              <span class="font-montserrat text-4xl font-bold text-gold">6 999 FCFA</span>
+            </div>
+            <div class="mb-6">
+              <span class="bg-[#FEFAF6]/10 text-gold font-montserrat text-[9px] font-semibold tracking-wider px-2.5 py-1 rounded">
+                Tu économises 3 901 FCFA
+              </span>
+            </div>
+            
+            <div class="w-full h-[1px] bg-white/10 mb-6"></div>
+            
+            <ul class="flex flex-col gap-4 text-left">
+              <li class="flex items-center gap-3 text-sm text-cream/90 font-light">
+                <span class="text-gold font-bold">✦</span>
+                <span>L'ebook complet — 90 pages de contenu</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-cream/90 font-light">
+                <span class="text-gold font-bold">✦</span>
+                <span>11 chapitres pragmatiques</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-cream/90 font-light">
+                <span class="text-gold font-bold">✦</span>
+                <span>13 exercices concrets</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-cream/90 font-light">
+                <span class="text-gold font-bold">✦</span>
+                <span>Le Plan d'Action 30 Jours inclus</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gold font-semibold">
+                <span class="text-gold font-bold">✦</span>
+                <span>Journal de Bord Intime — BONUS</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gold font-semibold">
+                <span class="text-gold font-bold">✦</span>
+                <span>52 Questions de Connexion — BONUS</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="mt-8 flex flex-col gap-3">
+            <a href="https://wbamapto.mychariow.online/prd_7xjijyq3" class="group relative overflow-hidden flex items-center justify-center gap-2 font-montserrat text-xs tracking-wider uppercase bg-gold text-bordeaux font-bold py-4 rounded-full transition-all duration-300 w-full shadow-lg shadow-black/25 hover:scale-[1.03]">
+              <span class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+              <span class="relative z-10 flex items-center gap-1">✦ Obtenir le Plan Premium <span class="group-hover:translate-x-1 transition-transform duration-300">→</span></span>
+            </a>
+            <div class="text-[10px] text-center text-cream/50 font-mono">Valeur totale réelle : 10 900 FCFA</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION FAQ -->
+  <section id="faq" class="bg-softwhite py-24 px-6 md:px-12 lg:px-24">
+    <div class="max-w-4xl mx-auto flex flex-col gap-12">
+      
+      <div class="text-center flex flex-col gap-3">
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">ASSISTANCE</span>
+        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
+          Questions fréquentes
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="flex flex-col gap-4 max-w-3xl mx-auto w-full">
+        
+        <!-- Q1 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>C'est quoi exactement ce guide ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              C'est un guide pratique de 90 pages conçu par MoFaaD. Structuré sous la forme d'un protocole d'introspection, il propose 11 chapitres thématiques et 13 exercices concrets pour vous apprendre à poser vos limites et conserver votre intégrité dans votre vie de couple.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Est-ce fait pour moi si je suis en début de relation ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              Oui, c'est même le moment idéal. Intégrer ces concepts dès le début vous évitera d'installer des habitudes de sur-adaptation et d'effacement de soi qui deviennent plus difficiles à déconstruire par la suite.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Et si je suis en couple depuis longtemps ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              Il n'est jamais trop tard pour instaurer un nouvel équilibre. Ce guide vous offre la structure et la formulation linguistique nécessaires pour introduire en douceur, mais avec fermeté, vos désirs, vos rêves et vos limites réelles au sein de votre couple.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Dois-je avoir lu le Volume 1 avant ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              Non. Le Volume 2 a été rédigé comme une œuvre autonome et pratique, abordant spécifiquement la problématique de l'amour sans s'effacer. Sa lecture ne requiert aucune connaissance préalable du volume précédent.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Comment je reçois mes fichiers après l'achat ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              C'est automatique et instantané. Dès que votre paiement est validé (sur notre passerelle sécurisée), vous recevez un courriel de confirmation avec les liens d'accès direct pour télécharger l'ebook au format PDF de haute qualité, ainsi que vos bonus.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Pourquoi les bonus sont offerts seulement maintenant ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              Le Journal de Bord Intime et les 52 Questions de Connexion sont nos exclusivités créées pour le lancement de l'ebook. À la fin de cette période initiale, l'ebook sera vendu à son tarif classique, et ces bonus seront retirés ou tarifés séparément.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="border-b border-terracotta/20 pb-4">
+          <button class="faq-toggle w-full flex justify-between items-center text-left py-3 font-cormorant text-lg md:text-xl text-bordeaux font-semibold focus:outline-none transition-colors duration-300 hover:text-terracotta">
+            <span>Est-ce que ce guide remplace une thérapie ?</span>
+            <span class="faq-icon text-gold transition-transform duration-300 text-lg">+</span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <p class="font-lato text-sm text-softblack/80 font-light leading-relaxed pt-2">
+              Non. Bien qu'il s'agisse d'un outil puissant d'introspection avec des exercices de psychologie pratique et relationnelle, il ne remplace pas une thérapie individuelle ou de couple avec un psychologue diplômé.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION DERNIÈRE CHANCE — URGENCE -->
+  <section class="relative bg-bordeaux-deep py-32 px-6 md:px-12 lg:px-24 overflow-hidden text-center">
+    <!-- Image de fond artistique discrète -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1920&q=80" alt="Texture fine bordeaux" class="w-full h-full object-cover opacity-10 filter brightness-50">
+      <div class="absolute inset-0 bg-gradient-to-t from-bordeaux-deep to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto flex flex-col gap-10">
+      
+      <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-white font-light italic leading-tight">
+        "Et si dans quelques mois..."
+      </h2>
+
+      <!-- Lignes à révéler au scroll une par une -->
+      <div id="urgency-lines" class="flex flex-col gap-4 text-cream/90 font-lato text-base md:text-lg font-light max-w-xl mx-auto">
+        <div class="urgency-line opacity-30 transform translate-y-2">Tu pouvais enfin regarder ta relation avec une paix totale et sereine ?</div>
+        <div class="urgency-line opacity-30 transform translate-y-2">Dire exactement ce que tu ressens sans craindre de tout détruire ?</div>
+        <div class="urgency-line opacity-30 transform translate-y-2">Poser calmement tes limites sans culpabiliser toute la nuit ?</div>
+        <div class="urgency-line opacity-30 transform translate-y-2 text-gold italic font-cormorant text-xl mt-2">Aimer profondément — sans jamais cesser d'être toi.</div>
+      </div>
+
+      <div class="w-16 h-[1px] bg-gold/30 mx-auto mt-4"></div>
+
+      <p class="font-montserrat text-xs tracking-[0.2em] text-white font-bold uppercase mt-2">
+        Tout commence par une décision. La tienne.
+      </p>
+
+      <!-- CTA Urgence -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+        <!-- REMPLACER PAR LIEN PAIEMENT PREMIUM -->
+        <a href="#plans" class="group relative overflow-hidden flex items-center justify-center gap-2 font-montserrat text-xs tracking-wider uppercase bg-gold text-bordeaux font-bold px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5">
+          <span class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+          <span class="relative z-10 flex items-center gap-2">✦ Rejoindre le Plan Premium</span>
+        </a>
+        <!-- REMPLACER PAR LIEN PAIEMENT STANDARD -->
+        <a href="#plans" class="group relative overflow-hidden flex items-center justify-center font-montserrat text-xs tracking-wider uppercase border border-white/40 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5">
+          <span class="absolute inset-0 w-full h-full bg-white/10 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+          <span class="relative z-10">Découvrir le Plan Standard</span>
+        </a>
+      </div>
+
+      <div class="text-gold text-xs font-light tracking-wide mt-2">
+        🎁 Les bonus offerts disparaissent définitivement à la fin de cette offre de lancement.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-softblack text-white py-16 px-6 md:px-12 lg:px-24 rounded-t-[3rem] border-t border-white/5 relative z-10">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 border-b border-white/10 pb-12 mb-8">
+      
+      <!-- Infos Marque -->
+      <div class="flex flex-col gap-3 text-left">
+        <div class="font-cormorant text-2xl font-bold italic text-gold">MoFaaD</div>
+        <p class="font-lato text-xs text-white/50 tracking-wider font-light uppercase">
+          Rêvothèque
+        </p>
+      </div>
+
+      <!-- Liens Utiles -->
+      <div class="flex flex-wrap gap-x-8 gap-y-4 text-xs font-montserrat tracking-widest text-white/60 uppercase">
+        <a href="#miroir" class="hover:text-gold transition-colors duration-300">Diagnostic</a>
+        <a href="#decouvrir" class="hover:text-gold transition-colors duration-300">Le Guide</a>
+        <a href="#plans" class="hover:text-gold transition-colors duration-300">Commander</a>
+        <a href="#faq" class="hover:text-gold transition-colors duration-300">FAQ</a>
+      </div>
+
+    </div>
+
+    <!-- Pied de Page Inférieur -->
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+      
+      <div class="text-[11px] text-white/40 font-lato">
+        © 2025 MoFaaD. Tous droits réservés. | <a href="#" class="hover:text-white transition-colors duration-300">Politique de confidentialité</a> | <a href="#" class="hover:text-white transition-colors duration-300">Contact</a>
+      </div>
+
+      <!-- Indicateur de Statut Système -->
+      <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+        <span class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+        <span class="font-mono text-[9px] text-white/70 tracking-widest uppercase">Système Opérationnel</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Interactivité & Animations JS -->
+  <script type="text/javascript">
+    
+    // --- 1. Morphing Navbar ("L'Île Flottante") ---
+    const header = document.getElementById('floating-navbar');
+    const navLogo = document.getElementById('nav-logo');
+    const navLinks = document.getElementById('nav-links');
+    const navBtnStandard = document.getElementById('nav-btn-standard');
+    const navBtnPremium = document.getElementById('nav-btn-premium');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 150) {
+        header.classList.remove('bg-black/20', 'border-white/10', 'py-3');
+        header.classList.add('bg-cream/90', 'border-terracotta/20', 'py-2', 'shadow-xl', 'backdrop-blur-xl');
+        navLogo.classList.remove('text-white');
+        navLogo.classList.add('text-bordeaux');
+        navLinks.classList.remove('text-white/80');
+        navLinks.classList.add('text-softblack/80');
+        if(navBtnStandard) {
+          navBtnStandard.classList.remove('text-white', 'border-white/30');
+          navBtnStandard.classList.add('text-bordeaux', 'border-bordeaux/40');
+        }
+      } else {
+        header.classList.remove('bg-cream/90', 'border-terracotta/20', 'py-2', 'shadow-xl', 'backdrop-blur-xl');
+        header.classList.add('bg-black/20', 'border-white/10', 'py-3');
+        navLogo.classList.remove('text-bordeaux');
+        navLogo.classList.add('text-white');
+        navLinks.classList.remove('text-softblack/80');
+        navLinks.classList.add('text-white/80');
+        if(navBtnStandard) {
+          navBtnStandard.classList.remove('text-bordeaux', 'border-bordeaux/40');
+          navBtnStandard.classList.add('text-white', 'border-white/30');
+        }
+      }
+    });
+
+    // --- 2. Animations au Scroll via IntersectionObserver ---
+    
+    // A. Révélation Générale (Fade up)
+    const fadeElements = document.querySelectorAll('#miroir, #decouvrir, .diag-card, .stacking-card, #plans, #faq, #reassurance');
+    
+    const revealOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100');
+          if (entry.target.id === 'reassurance') {
+            animateCounters();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => {
+      el.classList.add('transition-all', 'duration-1000');
+      revealOnScroll.observe(el);
+    });
+
+    // B. Révélation progressive des lignes du Manifeste (Philosophie)
+    const manifestoLines = document.querySelectorAll('.manifesto-line');
+    const manifestoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          manifestoLines.forEach((line, index) => {
+            setTimeout(() => {
+              line.classList.remove('opacity-30', 'translate-y-3');
+              line.classList.add('opacity-100', 'translate-y-0');
+            }, index * 200);
+          });
+          manifestoObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const manifestoSection = document.getElementById('philosophie');
+    if (manifestoSection) {
+      manifestoObserver.observe(manifestoSection);
+    }
+
+    // C. Révélation progressive des lignes de l'Urgence (Dernière Chance)
+    const urgencyLines = document.querySelectorAll('.urgency-line');
+    const urgencyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          urgencyLines.forEach((line, index) => {
+            setTimeout(() => {
+              line.classList.remove('opacity-30', 'translate-y-2');
+              line.classList.add('opacity-100', 'translate-y-0');
+            }, index * 250);
+          });
+          urgencyObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const urgencySection = document.getElementById('urgency-lines');
+    if (urgencySection) {
+      urgencyObserver.observe(urgencySection);
+    }
+
+    // --- 3. Animation des Compteurs (Bande de Réassurance) ---
+    function animateCounters() {
+      const counters = [
+        { id: 'counter-pages', target: 90 },
+        { id: 'counter-chapitres', target: 11 },
+        { id: 'counter-exercices', target: 13 }
+      ];
+
+      counters.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (!el) return;
+        let current = 0;
+        const duration = 1200;
+        const stepTime = Math.abs(Math.floor(duration / c.target));
+        const timer = setInterval(() => {
+          current += 1;
+          el.textContent = current;
+          if (current >= c.target) {
+            el.textContent = c.target;
+            clearInterval(timer);
+          }
+        }, stepTime);
+      });
+    }
+
+    // --- 4. Widget Mélangeur Diagnostique (Diagnostic Mixer) ---
+    const diagCards = [
+      document.getElementById('diag-card-1'),
+      document.getElementById('diag-card-2'),
+      document.getElementById('diag-card-3')
+    ];
+    let diagStates = ['card-front', 'card-middle', 'card-back'];
+
+    setInterval(() => {
+      diagStates.unshift(diagStates.pop());
+      diagCards.forEach((card, index) => {
+        card.classList.remove('card-front', 'card-middle', 'card-back');
+        card.classList.add(diagStates[index]);
+      });
+    }, 3000);
+
+    // --- 5. Widget Machine à Écrire Télémétrie ---
+    const terminal = document.getElementById('terminal-content');
+    const typewritingLines = [
+      "[SYS] : Initialisation du protocole d'écoute de soi...",
+      "[INFO] : Analyse de la charge mentale émotionnelle...",
+      "[ALERTE] : Limites personnelles franchies de 42%.",
+      "[ACTION] : Lancement du protocole d'affirmation douce...",
+      "[INFO] : Restauration en cours des besoins personnels...",
+      "[SUCCÈS] : Rêves et projets réactivés avec succès.",
+      "[SYS] : Connexion authentique établie sans effacement."
+    ];
+    
+    let currentLineIdx = 0;
+    let currentCharIdx = 0;
+    let activeDiv = null;
+
+    function startTypewriter() {
+      if (!terminal) return;
+      terminal.innerHTML = '';
+      currentLineIdx = 0;
+      currentCharIdx = 0;
+      typeNextLine();
+    }
+
+    function typeNextLine() {
+      if (currentLineIdx >= typewritingLines.length) {
+        setTimeout(startTypewriter, 3500);
+        return;
+      }
+
+      const text = typewritingLines[currentLineIdx];
+      activeDiv = document.createElement('div');
+      
+      if (text.includes('[ALERTE]')) {
+        activeDiv.className = 'text-red-400 font-semibold';
+      } else if (text.includes('[SUCCÈS]')) {
+        activeDiv.className = 'text-green-300 font-bold';
+      } else {
+        activeDiv.className = 'text-green-400/90';
+      }
+      
+      terminal.appendChild(activeDiv);
+      typeChar();
+    }
+
+    function typeChar() {
+      const text = typewritingLines[currentLineIdx];
+      if (currentCharIdx < text.length) {
+        activeDiv.textContent = text.slice(0, currentCharIdx + 1) + '▊';
+        currentCharIdx++;
+        setTimeout(typeChar, 40);
+      } else {
+        activeDiv.textContent = text;
+        currentCharIdx = 0;
+        currentLineIdx++;
+        setTimeout(typeNextLine, 600);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startTypewriter();
+    });
+
+    // --- 6. Accordéon FAQ ---
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.faq-icon');
+        const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+        document.querySelectorAll('.faq-content').forEach(otherContent => {
+          otherContent.style.maxHeight = '0px';
+          otherContent.previousElementSibling.querySelector('.faq-icon').textContent = '+';
+        });
+
+        if (!isOpen) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          icon.textContent = '−';
+        } else {
+          content.style.maxHeight = '0px';
+          icon.textContent = '+';
+        }
+      });
+    });
+
+    // --- 7. GSAP ScrollTrigger Animations ---
+    window.addEventListener('load', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // A. Parallax Scroll sur l'image du Manifeste (Philosophie)
+      gsap.to(".parallax-bg-img", {
+        scrollTrigger: {
+          trigger: "#philosophie",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+        y: "15%",
+        ease: "none",
+      });
+
+      // B. Stacking Cards Stacking / Blur effect
+      const cards = gsap.utils.toArray('.stacking-card');
+      cards.forEach((card, idx) => {
+        if (idx < cards.length - 1) {
+          const nextCard = cards[idx + 1];
+          gsap.to(card, {
+            scrollTrigger: {
+              trigger: nextCard,
+              start: "top 85%",
+              end: "top 20%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+            scale: 0.9,
+            opacity: 0.5,
+            filter: "blur(18px)",
+          });
+        }
+      });
+
+      // C. Dynamic 3D book rotation follow
+      const bookContainer = document.querySelector('.book-container');
+      const bookWrapper = document.querySelector('.book-wrapper');
+      
+      if (bookWrapper && bookContainer) {
+        bookWrapper.addEventListener('mousemove', (e) => {
+          const rect = bookWrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateY = ((x - centerX) / centerX) * -30;
+          const rotateX = ((y - centerY) / centerY) * 18;
+          
+          bookContainer.style.transform = `rotateY(${rotateY - 18}deg) rotateX(${rotateX + 8}deg) scale(1.03)`;
+          bookContainer.style.transition = 'transform 0.1s ease';
+        });
+        
+        bookWrapper.addEventListener('mouseleave', () => {
+          bookContainer.style.transform = 'rotateY(-18deg) rotateX(8deg) scale(1)';
+          bookContainer.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        });
+      }
+    });
+
+  </script>
+</body>
+</html>
