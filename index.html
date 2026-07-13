@@ -167,19 +167,24 @@
     /* 1. Diagnostique Mixer stacking classes */
     .diag-card {
       transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .diag-card:hover {
+      transform: translateY(-8px) rotateX(5deg) rotateY(-5deg) scale(1.03);
+      box-shadow: 0 20px 40px rgba(107, 39, 55, 0.18);
     }
     .diag-card.card-front {
-      transform: translateY(0) scale(1);
+      transform: translateY(0) scale(1) translateZ(20px);
       z-index: 30;
       opacity: 1;
     }
     .diag-card.card-middle {
-      transform: translateY(40px) scale(0.92);
+      transform: translateY(40px) scale(0.92) translateZ(10px);
       z-index: 20;
       opacity: 0.75;
     }
     .diag-card.card-back {
-      transform: translateY(80px) scale(0.85);
+      transform: translateY(80px) scale(0.85) translateZ(0);
       z-index: 10;
       opacity: 0.45;
     }
@@ -215,6 +220,21 @@
     }
     .btn-save-planner {
       animation: saveButtonHighlight 7s infinite ease-in-out;
+    }
+
+    /* Terminal Cursor */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background-color: #C9A96E;
+      margin-left: 2px;
+      animation: blink 1s infinite steps(2, start);
+      vertical-align: middle;
     }
 
     /* Wave Path ECG Animation */
@@ -272,7 +292,7 @@
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto w-full max-w-7xl mx-auto">
       
       <!-- Gauche : Image de couverture 3D avec lévitation -->
-      <div class="lg:col-span-5 flex justify-center lg:justify-start order-2 lg:order-1 pt-6 lg:pt-0">
+      <div class="lg:col-span-5 flex justify-center lg:justify-start order-2 lg:order-1 pt-6 lg:pt-0 hero-book">
         <div class="book-wrapper float-animation">
           <div class="book-container">
             <!-- Back Cover -->
@@ -303,23 +323,23 @@
 
       <!-- Droite : Accroche textuelle -->
       <div class="lg:col-span-7 flex flex-col gap-6 text-left order-1 lg:order-2">
-        <div class="inline-flex items-center">
+        <div class="inline-flex items-center hero-fade-up">
           <span class="text-gold font-montserrat text-xs tracking-[0.3em] uppercase bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">
-            ✦ VOLUME 2 — RÊVOTHÈQUE
+            ✦ Rêvothèque — Guide Intime
           </span>
         </div>
         
-        <h1 class="font-cormorant text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight">
-          Tu l'aimes. <br class="hidden md:inline">
-          <span class="text-gold italic font-light">Mais t'aimes-tu encore autant qu'avant ?</span>
+        <h1 class="font-montserrat text-3xl md:text-5xl lg:text-6xl text-white font-black leading-none tracking-tight uppercase hero-fade-up">
+          Garder l'amour <br>
+          <span class="font-cormorant text-5xl md:text-7xl lg:text-8xl text-gold italic font-normal tracking-wide lowercase block mt-2">sans te perdre.</span>
         </h1>
         
-        <p class="font-lato text-lg md:text-xl text-cream/90 font-light max-w-xl leading-relaxed">
-          Le guide complet pour poser des limites claires, exprimer tes besoins sans culpabilité et aimer profondément sans jamais t'effacer.
+        <p class="font-lato text-lg md:text-xl text-cream/90 font-light max-w-xl leading-relaxed hero-fade-up">
+          Le guide d'introspection pragmatique de MoFaaD pour toutes celles qui ont aimé si fort qu'elles ont oublié de se garder une place.
         </p>
 
         <!-- CTA Hero (Premium Magnetic Button with sliding bg) -->
-        <div class="flex flex-col sm:flex-row gap-4 mt-4">
+        <div class="flex flex-col sm:flex-row gap-4 mt-4 hero-fade-up">
           <!-- REMPLACER PAR LIEN PAIEMENT PREMIUM -->
           <a href="#plans" class="group relative overflow-hidden flex items-center justify-center gap-2 font-montserrat text-xs tracking-wider uppercase bg-gold text-bordeaux font-bold px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5">
             <span class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
@@ -381,52 +401,81 @@
     </div>
   </section>
 
-  <!-- SECTION MIROIR — "Est-ce que tu te reconnais ?" -->
-  <section id="miroir" class="bg-softwhite py-24 px-6 md:px-12 lg:px-24">
-    <div class="max-w-4xl mx-auto flex flex-col gap-12">
+  <!-- SECTION LE MIROIR ÉTRANGE — "Tu sais ce qui est étrange ?" -->
+  <section id="miroir" class="bg-[#FAF8F5] py-28 px-6 md:px-12 lg:px-24 border-b border-cream relative overflow-hidden">
+    <!-- Subtle lines in background -->
+    <div class="absolute inset-0 pointer-events-none opacity-5">
+      <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="15" y1="0" x2="15" y2="100" stroke="#6B2737" stroke-width="0.3"/>
+        <line x1="85" y1="0" x2="85" y2="100" stroke="#6B2737" stroke-width="0.3"/>
+      </svg>
+    </div>
+
+    <div class="max-w-4xl mx-auto relative z-10 flex flex-col gap-12">
       
       <div class="text-center flex flex-col gap-3">
-        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase">LE CONTEXTE</span>
-        <h2 class="font-cormorant text-3xl md:text-4xl lg:text-5xl text-bordeaux font-bold">
-          Est-ce que tu te reconnais ?
+        <span class="font-montserrat text-xs tracking-[0.25em] text-terracotta uppercase font-bold">LE MIROIR ÉTRANGE</span>
+        <h2 class="font-cormorant text-4xl md:text-5xl text-bordeaux font-bold italic leading-tight">
+          Tu sais ce qui est étrange ?
         </h2>
         <div class="w-16 h-[1px] bg-gold/50 mx-auto mt-2"></div>
       </div>
 
-      <!-- Liste de phrases en 2 colonnes -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-left">
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu hésites avant de dire ce que tu ressens vraiment.</p>
+      <!-- Poetic Column Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch mt-6">
+        
+        <!-- Left Column: Expectations & Subservience -->
+        <div class="bg-cream/20 border-l-2 border-terracotta/20 p-6 md:p-8 rounded-r-2xl flex flex-col justify-between">
+          <div class="flex flex-col gap-4 font-lato text-base text-softblack/80 font-light leading-relaxed">
+            <p>On t'a appris à cuisiner pour lui.</p>
+            <p>On t'a appris à le comprendre.</p>
+            <p>On t'a appris à rester même quand c'est difficile.</p>
+          </div>
+          <p class="font-cormorant text-2xl text-bordeaux italic font-semibold leading-normal mt-8 pt-4 border-t border-terracotta/10">
+            Mais personne ne t'a jamais appris à rester toi pendant que tu fais tout ça.
+          </p>
         </div>
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu t'excuses continuellement d'avoir des besoins.</p>
+
+        <!-- Right Column: The Slow Disappearance -->
+        <div class="bg-cream/20 border-l-2 border-gold/40 p-6 md:p-8 rounded-r-2xl flex flex-col justify-between">
+          <div class="flex flex-col gap-4 font-lato text-base text-softblack/85 font-light leading-relaxed">
+            <p>Et un jour tu te réveilles. Tu l'aimes encore. Vraiment.</p>
+            <p>Mais quelque chose a changé :</p>
+            <ul class="flex flex-col gap-2 font-medium text-bordeaux pl-2">
+              <li class="flex items-center gap-2">✦ Tes projets attendent.</li>
+              <li class="flex items-center gap-2">✦ Tes amies t'appellent moins.</li>
+            </ul>
+          </div>
+          <p class="font-cormorant text-2xl text-terracotta italic font-semibold leading-normal mt-8 pt-4 border-t border-gold/20">
+            Et cette femme légère que tu étais — tu la cherches. Sans la trouver tout de suite.
+          </p>
         </div>
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu repousses tes propres projets à plus tard.</p>
-        </div>
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu souris alors que ton cœur est secrètement fatigué.</p>
-        </div>
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/90 leading-relaxed font-light">Tu poses une limite... puis tu l'effaces dès qu'il réagit mal.</p>
-        </div>
-        <div class="flex items-start gap-3">
-          <span class="text-gold font-bold text-lg mt-0.5">✦</span>
-          <p class="font-lato text-base text-softblack/95 leading-relaxed font-semibold">Tu l'aimes. Mais au fond, tu t'oublies.</p>
-        </div>
+
       </div>
 
-      <!-- Phrase Pivot -->
-      <div class="border-t border-b border-terracotta/25 py-8 mt-4 text-center">
-        <p class="font-cormorant text-xl md:text-2xl lg:text-3xl text-bordeaux italic leading-relaxed max-w-3xl mx-auto">
-          "Ce n'est pas parce que tu aimes trop. <br>
-          C'est parce que personne ne t'a appris qu'il était possible d'aimer profondément — <span class="text-terracotta font-semibold">sans s'abandonner soi-même.</span>"
+      <!-- Pivot block -->
+      <div class="bg-cream border border-terracotta/20 rounded-[2rem] p-8 md:p-12 text-center mt-6 shadow-sm">
+        <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-terracotta mb-2">Constat</p>
+        <p class="font-cormorant text-2xl md:text-3xl text-bordeaux italic leading-relaxed max-w-2xl mx-auto">
+          "Ce n'est pas une crise. Ce n'est pas une erreur. C'est juste que personne ne t'a donné cet outil-là. Jusqu'à aujourd'hui."
         </p>
+      </div>
+
+      <!-- Manifesto Closing & CTA -->
+      <div class="text-center flex flex-col items-center gap-6 mt-8 max-w-2xl mx-auto">
+        <p class="font-lato text-base md:text-lg text-softblack/90 font-light leading-relaxed">
+          <strong class="font-montserrat uppercase text-[10px] tracking-widest text-terracotta block mb-2 font-bold">L'Art d'Exister dans le Couple</strong>
+          <span class="font-semibold italic font-cormorant text-2xl text-bordeaux">Garder l'Amour Sans te Perdre</span> n'est pas un livre qui te dit de choisir. C'est le guide qui te prouve que tu n'as jamais eu à choisir entre <span class="border-b-2 border-gold font-bold text-bordeaux">aimer et exister</span>.
+        </p>
+        
+        <p class="font-cormorant text-xl text-terracotta italic font-semibold mt-4">
+          Pour toutes celles qui ont aimé si fort qu'elles ont oublié de se garder une place.
+        </p>
+        
+        <a href="#plans" class="group relative overflow-hidden inline-flex items-center justify-center font-montserrat text-xs tracking-wider uppercase bg-bordeaux text-white font-bold px-8 py-4 rounded-full transition-all duration-300 mt-4 hover:scale-[1.03] hover:-translate-y-0.5">
+          <span class="absolute inset-0 w-full h-full bg-gold transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+          <span class="relative z-10 group-hover:text-bordeaux transition-colors duration-300 flex items-center gap-2">✦ Commencer maintenant <span class="group-hover:translate-x-1 transition-transform duration-300">→</span></span>
+        </a>
       </div>
 
     </div>
@@ -601,13 +650,13 @@
               
               <!-- Grille des Jours -->
               <div class="grid grid-cols-7 gap-1">
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">L</div>
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
-                <div id="day-j" class="day-jeudi border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold">J</div>
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">V</div>
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">S</div>
-                <div class="border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">D</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">L</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">M</div>
+                <div id="day-j" class="grid-day day-jeudi cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold">J</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">V</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">S</div>
+                <div class="grid-day cursor-pointer hover:bg-terracotta/10 transition-colors border border-terracotta/15 rounded-md p-1.5 text-center text-[10px] font-semibold text-softblack/40">D</div>
               </div>
               
               <div class="flex items-center justify-between text-[10px] border-t border-terracotta/10 pt-3">
@@ -1458,14 +1507,19 @@
     function typeChar() {
       const text = typewritingLines[currentLineIdx];
       if (currentCharIdx < text.length) {
-        activeDiv.textContent = text.slice(0, currentCharIdx + 1) + '▊';
+        activeDiv.innerHTML = text.slice(0, currentCharIdx + 1) + '<span class="terminal-cursor"></span>';
         currentCharIdx++;
         setTimeout(typeChar, 40);
       } else {
-        activeDiv.textContent = text;
+        activeDiv.innerHTML = text + '<span class="terminal-cursor"></span>';
         currentCharIdx = 0;
         currentLineIdx++;
-        setTimeout(typeNextLine, 600);
+        setTimeout(() => {
+          // Remove cursor from previous line before typing next
+          const oldCursor = activeDiv.querySelector('.terminal-cursor');
+          if (oldCursor) oldCursor.remove();
+          typeNextLine();
+        }, 1200);
       }
     }
 
@@ -1500,39 +1554,61 @@
     window.addEventListener('load', () => {
       gsap.registerPlugin(ScrollTrigger);
 
-      // A. Parallax Scroll sur l'image du Manifeste (Philosophie)
-      gsap.to(".parallax-bg-img", {
-        scrollTrigger: {
-          trigger: "#philosophie",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-        y: "15%",
-        ease: "none",
+      // Wrap all GSAP animations in a context for performance & clean memory disposal
+      let ctx = gsap.context(() => {
+
+        // A. Hero section fade-up
+        gsap.from(".hero-fade-up", {
+          y: 40,
+          opacity: 0,
+          duration: 1.2,
+          stagger: 0.1,
+          ease: "power3.out"
+        });
+
+        gsap.from(".hero-book", {
+          y: 60,
+          opacity: 0,
+          duration: 1.5,
+          ease: "power3.out",
+          delay: 0.2
+        });
+
+        // B. Parallax Scroll sur l'image du Manifeste (Philosophie)
+        gsap.to(".parallax-bg-img", {
+          scrollTrigger: {
+            trigger: "#philosophie",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+          y: "15%",
+          ease: "none",
+        });
+
+        // C. Stacking Cards Stacking / Blur effect (20px blur, scale down to 0.9, opacity 0.5)
+        const cards = gsap.utils.toArray('.stacking-card');
+        cards.forEach((card, idx) => {
+          if (idx < cards.length - 1) {
+            const nextCard = cards[idx + 1];
+            gsap.to(card, {
+              scrollTrigger: {
+                trigger: nextCard,
+                start: "top 85%",
+                end: "top 20%",
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+              scale: 0.9,
+              opacity: 0.5,
+              filter: "blur(20px)",
+            });
+          }
+        });
+
       });
 
-      // B. Stacking Cards Stacking / Blur effect
-      const cards = gsap.utils.toArray('.stacking-card');
-      cards.forEach((card, idx) => {
-        if (idx < cards.length - 1) {
-          const nextCard = cards[idx + 1];
-          gsap.to(card, {
-            scrollTrigger: {
-              trigger: nextCard,
-              start: "top 85%",
-              end: "top 20%",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-            scale: 0.9,
-            opacity: 0.5,
-            filter: "blur(18px)",
-          });
-        }
-      });
-
-      // C. Dynamic 3D book rotation follow
+      // D. Dynamic 3D book rotation follow
       const bookContainer = document.querySelector('.book-container');
       const bookWrapper = document.querySelector('.book-wrapper');
       
@@ -1556,6 +1632,24 @@
           bookContainer.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
         });
       }
+
+      // Cleanup context on page unload
+      window.addEventListener('unload', () => {
+        ctx.revert();
+      });
+    });
+
+    // --- 8. Event Listener for Clickable Planner Grid Days ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const plannerDays = document.querySelectorAll('.grid-day');
+      plannerDays.forEach(day => {
+        day.addEventListener('click', () => {
+          day.classList.toggle('bg-terracotta');
+          day.classList.toggle('text-white');
+          day.classList.toggle('border-terracotta');
+          day.classList.toggle('text-softblack/40');
+        });
+      });
     });
 
   </script>
